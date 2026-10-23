@@ -1,0 +1,10 @@
+# Profile for local development: run the application with the "dev" profile.
+spring:
+  flyway:
+    # db/seed contains demo data; it is loaded only in this profile, never in tests
+    locations: classpath:db/migration,classpath:db/seed
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
