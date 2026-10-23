@@ -37,3 +37,6 @@ java -cp taskflow-core/target/classes com.taskflow.core.TaskFlowApp
 
 - **Builder** — `TaskSpec.Builder`: readable creation of tasks with many optional fields
 - **Factory** — `TaskFactory`: creates the right `BaseTask` subclass for a `TaskType`
+- **Strategy** — `PrioritizationStrategy`: interchangeable ordering rules for `NextTaskPlanner`
+- **Singleton** — `IdGenerator`: one shared id sequence for the whole application
+- **Command** — `MoveTaskCommand` and `CommandHistory`: undo / redo of board moves
