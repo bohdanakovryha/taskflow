@@ -4,6 +4,8 @@ import com.taskflow.api.entity.TaskEntity;
 import com.taskflow.core.model.Status;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -29,4 +31,14 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
     @Override
     @EntityGraph(attributePaths = {"skill", "tags"})
     List<TaskEntity> findAll();
+
+    // Native SQL query: written in the database dialect and works with table and column names,
+    // not with entity and field names as JPQL does.
+    @Query(value = "SELECT COUNT(*) FROM task WHERE due_date < CURRENT_DATE AND status <> 'DONE'",
+            nativeQuery = true)
+    long countOverdue();
+
+    // JPQL query over entities: number of completed checklist items of a task.
+    @Query("select count(c) from ChecklistItemEntity c where c.task.id = :taskId and c.done = true")
+    long countDoneChecklistItems(@Param("taskId") Long taskId);
 }
