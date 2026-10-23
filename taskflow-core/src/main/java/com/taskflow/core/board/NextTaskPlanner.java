@@ -2,33 +2,38 @@ package com.taskflow.core.board;
 
 import com.taskflow.core.model.BaseTask;
 import com.taskflow.core.model.Status;
+import com.taskflow.core.strategy.PrioritizationStrategy;
 
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.PriorityQueue;
 
 // Answers "what should I work on next?".
-// Tasks always come out with the most urgent one first.
+// What counts as "most urgent" is decided by a PrioritizationStrategy, which can be swapped at runtime.
 public class NextTaskPlanner {
 
-    // Earliest deadline first (no deadline goes last), then higher priority, then lower id.
-    public static final Comparator<BaseTask> DEFAULT_ORDER = Comparator
-            .comparing(BaseTask::getDueDate, Comparator.nullsLast(Comparator.naturalOrder()))
-            .thenComparing(task -> task.getPriority().getWeight(), Comparator.reverseOrder())
-            .thenComparing(BaseTask::getId);
+    private PrioritizationStrategy strategy;
+    private PriorityQueue<BaseTask> queue;
 
-    private final PriorityQueue<BaseTask> queue;
-
-    public NextTaskPlanner() {
-        this(DEFAULT_ORDER);
+    public NextTaskPlanner(PrioritizationStrategy strategy) {
+        this.strategy = Objects.requireNonNull(strategy, "strategy must not be null");
+        this.queue = new PriorityQueue<>(strategy.comparator());
     }
 
-    public NextTaskPlanner(Comparator<BaseTask> order) {
-        this.queue = new PriorityQueue<>(Objects.requireNonNull(order, "order must not be null"));
+    // Switches to another strategy and re-sorts the tasks we already have.
+    public void changeStrategy(PrioritizationStrategy newStrategy) {
+        Objects.requireNonNull(newStrategy, "strategy must not be null");
+        PriorityQueue<BaseTask> reordered = new PriorityQueue<>(newStrategy.comparator());
+        reordered.addAll(queue);
+        this.strategy = newStrategy;
+        this.queue = reordered;
+    }
+
+    public PrioritizationStrategy getStrategy() {
+        return strategy;
     }
 
     // Adds a task to the plan. Finished tasks are skipped. Returns true if it was added.
