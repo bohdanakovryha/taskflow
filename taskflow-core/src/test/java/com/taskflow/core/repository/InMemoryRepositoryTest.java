@@ -12,9 +12,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class InMemoryRepositoryTest {
 
-    /**
-     * Small test-only type with a String id, just to show the repository works with any id type.
-     */
+    // Small test-only type with a String id, just to show the repository works with any id type.
     record Note(String id, String text) implements Identifiable<String> {
         @Override
         public String getId() {
