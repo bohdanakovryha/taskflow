@@ -32,3 +32,8 @@ java -cp taskflow-core/target/classes com.taskflow.core.TaskFlowApp
 - `docs/data-structures.md` - Selection of Data Structures and Algorithms (TF-6)
 - `docs/design.md` - SOLID and Patterns (TF-8)
 - `docs/nosql.md` - Notes on NoSQL (TF-10)
+
+## Design patterns
+
+- **Builder** — `TaskSpec.Builder`: readable creation of tasks with many optional fields
+- **Factory** — `TaskFactory`: creates the right `BaseTask` subclass for a `TaskType`
