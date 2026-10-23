@@ -1,0 +1,14 @@
+spring:
+  application:
+    name: taskflow-api
+  datasource:
+    url: jdbc:postgresql://localhost:5432/taskflow
+    username: taskflow
+    password: taskflow
+  jpa:
+    hibernate:
+      # the schema is created only by Flyway migrations; Hibernate just checks that entities match it
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
