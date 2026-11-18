@@ -8,7 +8,7 @@
 | **O** — Open/Closed | `PrioritizationStrategy`: a new ordering rule is a new class; `NextTaskPlanner` does not change. `ProgressCalculator<T>`: a calculator per task type | New behaviour is added without editing tested code |
 | **L** — Liskov Substitution | `StudyTask`, `PracticeTask`, `ProjectTask` can be used wherever `BaseTask` is expected. `ProgressContractTest` checks that every subclass keeps the same contract (progress in [0, 1], hours ≥ 0) | Code that works with `BaseTask` never needs `instanceof` checks to behave correctly |
 | **I** — Interface Segregation | `ReadOnlyRepository` (find, count) is separate from `Repository` (save, delete) | Readers depend only on what they use and cannot change data by mistake |
-| **D** — Dependency Inversion | `TaskService` depends on the `Repository` interface, not on `InMemoryRepository`. `TaskFactory` receives ids through a `LongSupplier`. `NextTaskPlanner` receives a `PrioritizationStrategy` | Implementations can be replaced (in-memory → database, real → mock in tests) without changing the classes that use them |
+| **D** — Dependency Inversion | `InMemoryTaskService` depends on the `Repository` interface, not on `InMemoryRepository` directly. `TaskFactory` receives ids through a `LongSupplier`. `NextTaskPlanner` receives a `PrioritizationStrategy` | Implementations can be replaced (in-memory → database, real → mock in tests) without changing the classes that use them |
 
 ## Design patterns
 

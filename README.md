@@ -31,6 +31,7 @@ board       Kanban board, "next task" planner
 command     undo / redo of board moves
 factory     TaskFactory, TaskSpecification builder
 strategy    pluggable "what to do next" ordering rules + the Comparators they are built from
+util        IdGenerator (shared id sequence)
 exception   error types + the REST error handler
 ```
 
