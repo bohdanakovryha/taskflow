@@ -1,0 +1,13 @@
+# Evidence for the learning goals
+
+| Learning goal | What was done | Evidence |
+|---|---|---|
+| Inheritance, encapsulation and polymorphism | Sealed `BaseTask` with 3 subclasses; private fields and read-only collection copies; `ProgressCalculator<T>` with 3 implementations | [PR TF-2](https://github.com/bohdanakovryha/taskflow/pull/2) |
+| OOP and Java core features (collections, exceptions, generics, streams) | Generic `Repository<T, ID>`, custom exception hierarchy, `TaskStatistics` reports, records, sealed classes, pattern matching | [PR TF-3](https://github.com/bohdanakovryha/taskflow/pull/3), [PR TF-4](https://github.com/bohdanakovryha/taskflow/pull/4) |
+| Data structures (List, Set, Map, Queue) and algorithms | `EnumMap`, `PriorityQueue`, `ArrayDeque`, inverted index on `HashMap` + `HashSet` here; merge sort, binary search and topological sort in the sibling [task-algorithms](../../task-algorithms) project | [PR TF-5](https://github.com/bohdanakovryha/taskflow/pull/5), [PR TF-6](https://github.com/bohdanakovryha/taskflow/pull/6) |
+| Document the chosen data structures and algorithms | `docs/data-structures.md` here; `task-algorithms/README.md` for the sorting/searching/graph algorithms | [docs/data-structures.md](data-structures.md) |
+| SOLID | Services with one responsibility, strategies (OCP), `ProgressContractTest` (LSP), `ReadOnlyRepository` (ISP), constructor injection (DIP) | [docs/design.md](design.md), [PR TF-8](https://github.com/bohdanakovryha/taskflow/pull/8) |
+| At least three design patterns | Builder, Factory, Strategy, Singleton, Command | [PR TF-5](https://github.com/bohdanakovryha/taskflow/pull/5), [PR TF-7](https://github.com/bohdanakovryha/taskflow/pull/7), [PR TF-8](https://github.com/bohdanakovryha/taskflow/pull/8) |
+| Data persistence and entity relationships in a relational database | Flyway schema with FKs and indexes; JPA `@ManyToOne`, `@ManyToMany`, `@OneToMany` | [PR TF-9](https://github.com/bohdanakovryha/taskflow/pull/9), [PR TF-10](https://github.com/bohdanakovryha/taskflow/pull/10), [PR TF-11](https://github.com/bohdanakovryha/taskflow/pull/11) |
+| Spring Boot project: REST, CRUD, database, validation, exception handling, unit tests | `controller`, `service`, `repository`, `entity`, `dto`, `exception` packages | [PR TF-12](https://github.com/bohdanakovryha/taskflow/pull/12), [PR TF-13](https://github.com/bohdanakovryha/taskflow/pull/13), [PR TF-14](https://github.com/bohdanakovryha/taskflow/pull/14), [PR TF-15](https://github.com/bohdanakovryha/taskflow/pull/15) |
+| Unit tests with JUnit and test coverage | JUnit 5 + Mockito; JaCoCo check ≥ 70% line coverage (`mvn verify`) | — |

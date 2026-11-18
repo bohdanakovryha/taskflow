@@ -14,7 +14,7 @@
 
 | Pattern | Class | Problem it solves |
 |---|---|---|
-| **Builder** | `TaskSpec.Builder` | A task has a few required and many optional fields; building it step by step, by name, is easier to read than one long constructor |
+| **Builder** | `TaskSpecification.Builder` | A task has a few required and many optional fields; building it step by step, by name, is easier to read than one long constructor |
 | **Factory** | `TaskFactory` | Callers should not know which `BaseTask` subclass to create or how to fill it |
 | **Strategy** | `PrioritizationStrategy` + 3 implementations | Different ways to choose the next task, switchable at runtime |
 | **Singleton** | `IdGenerator` (enum) | One shared id sequence for the whole application |
@@ -24,7 +24,7 @@
 
 **Clean Code (R. Martin), chapters 1–3 and 10**
 
-- Names reveal intent: `findDueBetween`, `takeNext`, `isOverdue` instead of `get2`, `proc`, `check`.
+- Names reveal intent: `canMove`, `takeNext`, `isOverdue` instead of `get2`, `proc`, `check`.
 - Functions are small and do one thing: `TaskFactory.create` delegates to `createStudyTask` and `createPracticeTask`.
 - One level of abstraction per function: services call well-named helpers instead of mixing details.
 - Classes are small and have one reason to change (see SRP above).
