@@ -2,6 +2,7 @@ package com.taskflow.controller;
 
 import com.taskflow.dto.TaskResponse;
 import com.taskflow.service.TaskCompletionService;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -21,7 +22,7 @@ public class TaskCompletionController {
     }
 
     @PostMapping("/{id}/complete")
-    public TaskResponse complete(@PathVariable("id") Long id) {
-        return completionService.complete(id);
+    public ResponseEntity<TaskResponse> complete(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(completionService.complete(id));
     }
 }

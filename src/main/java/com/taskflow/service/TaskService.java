@@ -52,7 +52,6 @@ public class TaskService {
         this.tagService = tagService;
     }
 
-    // Returns tasks, optionally filtered by status and / or skill.
     public List<TaskResponse> findAll(Status status, Long skillId) {
         List<TaskEntity> tasks;
         if (status != null && skillId != null) {
@@ -98,7 +97,6 @@ public class TaskService {
         taskRepository.delete(findTask(id));
     }
 
-    // Moves the task to another status following the workflow rules in TaskStatusService. Throws InvalidTaskStateException if the transition is not allowed.
     @Transactional
     public TaskResponse changeStatus(Long id, Status next) {
         TaskEntity task = findTask(id);
@@ -142,7 +140,6 @@ public class TaskService {
         task.setTags(resolveTags(request.tags()));
     }
 
-    // Normalizes tag names with the core TaskTagService and reuses existing tags, creating only the missing ones.
     private Set<TagEntity> resolveTags(Set<String> names) {
         if (names == null) {
             return Set.of();

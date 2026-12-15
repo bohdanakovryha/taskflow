@@ -4,7 +4,6 @@ import com.taskflow.dto.SkillRequest;
 import com.taskflow.dto.SkillResponse;
 import com.taskflow.service.SkillService;
 import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +12,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -34,16 +32,15 @@ public class SkillController {
     }
 
     @GetMapping
-    public List<SkillResponse> findAll() {
-        return skillService.findAll();
+    public ResponseEntity<List<SkillResponse>> findAll() {
+        return ResponseEntity.ok(skillService.findAll());
     }
 
     @GetMapping("/{id}")
-    public SkillResponse getById(@PathVariable("id") Long id) {
-        return skillService.getById(id);
+    public ResponseEntity<SkillResponse> getById(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(skillService.getById(id));
     }
 
-    // Creates a skill and returns 201 Created with a Location header pointing to it.
     @PostMapping
     public ResponseEntity<SkillResponse> create(@Valid @RequestBody SkillRequest request) {
         SkillResponse created = skillService.create(request);
@@ -55,13 +52,13 @@ public class SkillController {
     }
 
     @PutMapping("/{id}")
-    public SkillResponse update(@PathVariable("id") Long id, @Valid @RequestBody SkillRequest request) {
-        return skillService.update(id, request);
+    public ResponseEntity<SkillResponse> update(@PathVariable("id") Long id, @Valid @RequestBody SkillRequest request) {
+        return ResponseEntity.ok(skillService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         skillService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 }

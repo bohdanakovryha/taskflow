@@ -5,13 +5,15 @@ import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Predicate;
 
 /**
  * Simple repository that just keeps everything in a Map in memory - no database involved.
  * We use a LinkedHashMap so findAll() returns items in the order they were saved.
+ *
+ * @param <T>  the entity type; must expose its own id via {@link Identifiable}
+ * @param <ID> the type of that id (e.g. Long, String)
  */
 public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repository<T, ID> {
 
@@ -19,8 +21,9 @@ public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repos
 
     @Override
     public T save(T entity) {
-        Objects.requireNonNull(entity, "entity must not be null");
-        Objects.requireNonNull(entity.getId(), "entity id must not be null");
+        if (entity.getId() == null) {
+            throw new NullPointerException("entity id must not be null");
+        }
 
         storage.put(entity.getId(), entity);
         return entity;
@@ -28,7 +31,6 @@ public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repos
 
     @Override
     public void saveAll(Collection<? extends T> entities) {
-        Objects.requireNonNull(entities, "entities must not be null");
         for (T entity : entities) {
             save(entity);
         }
@@ -41,14 +43,11 @@ public class InMemoryRepository<T extends Identifiable<ID>, ID> implements Repos
 
     @Override
     public List<T> findAll() {
-        // List.copyOf also makes the list read-only, so callers can't sneak changes into our storage.
         return List.copyOf(storage.values());
     }
 
     @Override
     public List<T> findAll(Predicate<? super T> filter) {
-        Objects.requireNonNull(filter, "filter must not be null");
-
         List<T> result = new ArrayList<>();
         for (T entity : storage.values()) {
             if (filter.test(entity)) {

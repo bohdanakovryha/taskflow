@@ -5,7 +5,6 @@ import com.taskflow.model.Skill;
 
 import java.util.Comparator;
 import java.util.Map;
-import java.util.Objects;
 
 /**
  * Tasks of the skill with the lowest progress first, then earliest deadline.
@@ -17,7 +16,7 @@ public class WeakestSkillFirstStrategy implements PrioritizationStrategy {
 
     // progressBySkill is the average progress per skill, e.g. from TaskStatistics.averageProgressBySkill.
     public WeakestSkillFirstStrategy(Map<Skill, Double> progressBySkill) {
-        this.progressBySkill = Map.copyOf(Objects.requireNonNull(progressBySkill, "progressBySkill must not be null"));
+        this.progressBySkill = Map.copyOf(progressBySkill);
     }
 
     @Override

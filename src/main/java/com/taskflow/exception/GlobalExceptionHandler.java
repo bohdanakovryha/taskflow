@@ -41,7 +41,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // 400: a request body annotated with @Valid breaks a validation rule.
     @Override
     protected ResponseEntity<Object> handleMethodArgumentNotValid(MethodArgumentNotValidException ex,
                                                                    HttpHeaders headers,
@@ -59,39 +58,32 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return handleExceptionInternal(ex, problem, headers, status, request);
     }
 
-    // 400: a business rule is broken, e.g. a blank tag name.
     @ExceptionHandler(TaskValidationException.class)
     public ProblemDetail handleTaskValidation(TaskValidationException ex) {
         return problem(HttpStatus.BAD_REQUEST, "Validation failed", ex.getMessage());
     }
 
-    // 404: the requested resource does not exist.
     @ExceptionHandler(ResourceNotFoundException.class)
     public ProblemDetail handleNotFound(ResourceNotFoundException ex) {
         return problem(HttpStatus.NOT_FOUND, "Resource not found", ex.getMessage());
     }
 
-    // 409: the request conflicts with the current state, e.g. a duplicate name or a forbidden status change.
     @ExceptionHandler({ConflictException.class, InvalidTaskStateException.class})
     public ProblemDetail handleConflict(RuntimeException ex) {
         return problem(HttpStatus.CONFLICT, "Conflict", ex.getMessage());
     }
 
-    // 409: the database rejected the change (unique or foreign key constraint).
-    // The SQL details are logged but not sent to the client.
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ProblemDetail handleDataIntegrity(DataIntegrityViolationException ex) {
         log.warn("Data integrity violation: {}", ex.getMostSpecificCause().getMessage());
         return problem(HttpStatus.CONFLICT, "Conflict", "The change violates a data integrity rule");
     }
 
-    // 409: somebody else changed the same task at the same time (@Version check failed).
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     public ProblemDetail handleOptimisticLock(ObjectOptimisticLockingFailureException ex) {
         return problem(HttpStatus.CONFLICT, "Conflict", "The resource was modified by another request, try again");
     }
 
-    // 500: anything unexpected. The client gets a generic message; the stack trace goes to the log.
     @ExceptionHandler(Exception.class)
     public ProblemDetail handleUnexpected(Exception ex) {
         log.error("Unexpected error", ex);

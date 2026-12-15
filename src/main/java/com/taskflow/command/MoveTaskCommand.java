@@ -4,8 +4,6 @@ import com.taskflow.board.KanbanBoard;
 import com.taskflow.model.BaseTask;
 import com.taskflow.model.Status;
 
-import java.util.Objects;
-
 /**
  * Moves a task on the board and remembers where it came from, so the move can be undone later.
  */
@@ -17,9 +15,9 @@ public class MoveTaskCommand implements Command {
     private Status previous;
 
     public MoveTaskCommand(KanbanBoard board, BaseTask task, Status target) {
-        this.board = Objects.requireNonNull(board, "board must not be null");
-        this.task = Objects.requireNonNull(task, "task must not be null");
-        this.target = Objects.requireNonNull(target, "target must not be null");
+        this.board = board;
+        this.task = task;
+        this.target = target;
     }
 
     @Override

@@ -18,7 +18,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
@@ -38,16 +37,15 @@ public class TaskController {
         this.taskService = taskService;
     }
 
-    // Examples: /api/tasks, /api/tasks?status=TODO, /api/tasks?skillId=1&status=DONE.
     @GetMapping
-    public List<TaskResponse> findAll(@RequestParam(name = "status", required = false) Status status,
-                                       @RequestParam(name = "skillId", required = false) Long skillId) {
-        return taskService.findAll(status, skillId);
+    public ResponseEntity<List<TaskResponse>> findAll(@RequestParam(name = "status", required = false) Status status,
+                                                        @RequestParam(name = "skillId", required = false) Long skillId) {
+        return ResponseEntity.ok(taskService.findAll(status, skillId));
     }
 
     @GetMapping("/{id}")
-    public TaskResponse getById(@PathVariable("id") Long id) {
-        return taskService.getById(id);
+    public ResponseEntity<TaskResponse> getById(@PathVariable("id") Long id) {
+        return ResponseEntity.ok(taskService.getById(id));
     }
 
     @PostMapping
@@ -61,30 +59,29 @@ public class TaskController {
     }
 
     @PutMapping("/{id}")
-    public TaskResponse update(@PathVariable("id") Long id, @Valid @RequestBody TaskRequest request) {
-        return taskService.update(id, request);
+    public ResponseEntity<TaskResponse> update(@PathVariable("id") Long id, @Valid @RequestBody TaskRequest request) {
+        return ResponseEntity.ok(taskService.update(id, request));
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable("id") Long id) {
+    public ResponseEntity<Void> delete(@PathVariable("id") Long id) {
         taskService.delete(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PatchMapping("/{id}/status")
-    public TaskResponse changeStatus(@PathVariable("id") Long id, @Valid @RequestBody StatusChangeRequest request) {
-        return taskService.changeStatus(id, request.status());
+    public ResponseEntity<TaskResponse> changeStatus(@PathVariable("id") Long id, @Valid @RequestBody StatusChangeRequest request) {
+        return ResponseEntity.ok(taskService.changeStatus(id, request.status()));
     }
 
     @PostMapping("/{id}/checklist")
-    @ResponseStatus(HttpStatus.CREATED)
-    public TaskResponse addChecklistItem(@PathVariable("id") Long id,
-                                          @Valid @RequestBody ChecklistItemRequest request) {
-        return taskService.addChecklistItem(id, request.content());
+    public ResponseEntity<TaskResponse> addChecklistItem(@PathVariable("id") Long id,
+                                                           @Valid @RequestBody ChecklistItemRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(taskService.addChecklistItem(id, request.content()));
     }
 
     @PatchMapping("/{id}/checklist/{itemId}/done")
-    public TaskResponse completeChecklistItem(@PathVariable("id") Long id, @PathVariable("itemId") Long itemId) {
-        return taskService.completeChecklistItem(id, itemId);
+    public ResponseEntity<TaskResponse> completeChecklistItem(@PathVariable("id") Long id, @PathVariable("itemId") Long itemId) {
+        return ResponseEntity.ok(taskService.completeChecklistItem(id, itemId));
     }
 }

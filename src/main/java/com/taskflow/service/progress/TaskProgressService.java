@@ -28,34 +28,31 @@ public class TaskProgressService {
     public TaskProgressService(ProgressCalculator<StudyTask> studyCalculator,
                                ProgressCalculator<PracticeTask> practiceCalculator,
                                ProgressCalculator<ProjectTask> projectCalculator) {
-        this.studyCalculator = Objects.requireNonNull(studyCalculator);
-        this.practiceCalculator = Objects.requireNonNull(practiceCalculator);
-        this.projectCalculator = Objects.requireNonNull(projectCalculator);
+        this.studyCalculator = studyCalculator;
+        this.practiceCalculator = practiceCalculator;
+        this.projectCalculator = projectCalculator;
     }
 
-    // Picks the calculator for this task's type and asks it for the progress (0.0 to 1.0).
     public double progress(BaseTask task) {
-        Objects.requireNonNull(task, "task must not be null");
         return switch (task) {
             case StudyTask study -> studyCalculator.progress(study);
             case PracticeTask practice -> practiceCalculator.progress(practice);
             case ProjectTask project -> projectCalculator.progress(project);
+            default -> throw new IllegalStateException("Unknown task type: " + task.getClass());
         };
     }
 
-    // Picks the calculator for this task's type and asks it for the remaining hours.
     public int estimateHours(BaseTask task) {
-        Objects.requireNonNull(task, "task must not be null");
         return switch (task) {
             case StudyTask study -> studyCalculator.estimateHours(study);
             case PracticeTask practice -> practiceCalculator.estimateHours(practice);
             case ProjectTask project -> projectCalculator.estimateHours(project);
+            default -> throw new IllegalStateException("Unknown task type: " + task.getClass());
         };
     }
 
     // Marks one more chapter as read. Throws TaskValidationException if all chapters are already read.
     public void readChapter(StudyTask task) {
-        Objects.requireNonNull(task, "task must not be null");
         if (task.getChaptersRead() >= task.getTotalChapters()) {
             throw new TaskValidationException(
                     "All " + task.getTotalChapters() + " chapters are already read");
@@ -65,7 +62,6 @@ public class TaskProgressService {
 
     // Adds a new, not-yet-done item to the checklist. Throws TaskValidationException if the text is blank.
     public void addChecklistItem(PracticeTask task, String text) {
-        Objects.requireNonNull(task, "task must not be null");
         if (text == null || text.isBlank()) {
             throw new TaskValidationException("Checklist item text must not be blank");
         }
@@ -76,7 +72,6 @@ public class TaskProgressService {
 
     // Marks the checklist item at the given index as done. Throws IndexOutOfBoundsException if there is no item at this index.
     public void completeChecklistItem(PracticeTask task, int index) {
-        Objects.requireNonNull(task, "task must not be null");
         List<ChecklistItem> checklist = new ArrayList<>(task.getChecklist());
         Objects.checkIndex(index, checklist.size());
         ChecklistItem item = checklist.get(index);

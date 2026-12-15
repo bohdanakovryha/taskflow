@@ -4,7 +4,6 @@ import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Deque;
 import java.util.List;
-import java.util.Objects;
 
 /**
  * Runs commands and keeps track of them so we can undo / redo later.
@@ -14,16 +13,12 @@ public class CommandHistory {
     private final Deque<Command> undoStack = new ArrayDeque<>();
     private final Deque<Command> redoStack = new ArrayDeque<>();
 
-    // Runs the command and remembers it for undo.
-    // Running a new command clears whatever was in the redo history.
     public void execute(Command command) {
-        Objects.requireNonNull(command, "command must not be null");
         command.execute();
         undoStack.push(command);
         redoStack.clear();
     }
 
-    // Returns false if there was nothing to undo.
     public boolean undo() {
         Command command = undoStack.poll();
         if (command == null) {
@@ -34,7 +29,6 @@ public class CommandHistory {
         return true;
     }
 
-    // Returns false if there was nothing to redo.
     public boolean redo() {
         Command command = redoStack.poll();
         if (command == null) {

@@ -108,8 +108,7 @@
                 <version>${jacoco.version}</version>
                 <configuration>
                     <excludes>
-                        <!-- entry points with no logic to test -->
-                        <exclude>**/TaskFlowApp.class</exclude>
+                        <!-- entry point with no logic to test -->
                         <exclude>**/TaskFlowApplication.class</exclude>
                     </excludes>
                 </configuration>

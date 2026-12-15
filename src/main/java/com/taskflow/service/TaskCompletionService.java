@@ -28,7 +28,6 @@ public class TaskCompletionService {
         this.mapper = mapper;
     }
 
-    // Throws InvalidTaskStateException if the task is not in review; the checklist changes are rolled back.
     @Transactional
     public TaskResponse complete(Long taskId) {
         TaskEntity task = taskRepository.findById(taskId)

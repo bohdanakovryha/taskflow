@@ -7,7 +7,7 @@ import java.util.Comparator;
 /**
  * Ready-made orderings for tasks. Combine them with thenComparing.
  */
-public final class TaskComparators {
+public class TaskComparators {
 
     // Earliest deadline first; tasks without a deadline go last.
     public static final Comparator<BaseTask> BY_DUE_DATE =

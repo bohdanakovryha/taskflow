@@ -28,19 +28,14 @@ public interface TaskRepository extends JpaRepository<TaskEntity, Long> {
 
     boolean existsBySkillId(Long skillId);
 
-    // Loads tasks together with their skill and tags in one query.
-    // Without the entity graph, reading the skill and tags of N tasks would send N extra queries (the N+1 problem).
     @Override
     @EntityGraph(attributePaths = {"skill", "tags"})
     List<TaskEntity> findAll();
 
-    // Native SQL query: written in the database dialect and works with table and column names,
-    // not with entity and field names as JPQL does.
     @Query(value = "SELECT COUNT(*) FROM task WHERE due_date < CURRENT_DATE AND status <> 'DONE'",
             nativeQuery = true)
     long countOverdue();
 
-    // JPQL query over entities: number of completed checklist items of a task.
     @Query("select count(c) from ChecklistItemEntity c where c.task.id = :taskId and c.done = true")
     long countDoneChecklistItems(@Param("taskId") Long taskId);
 }

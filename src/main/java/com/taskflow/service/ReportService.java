@@ -44,8 +44,6 @@ public class ReportService {
         return progressOf(skill);
     }
 
-    // Counts a skill's tasks in Java instead of a SQL aggregate: one extra query per skill,
-    // but far simpler to read, and the number of skills is always small.
     private SkillProgressResponse progressOf(SkillEntity skill) {
         List<TaskEntity> tasks = taskRepository.findBySkillId(skill.getId());
         long done = tasks.stream().filter(task -> task.getStatus() == Status.DONE).count();

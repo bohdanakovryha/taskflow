@@ -5,16 +5,13 @@ import com.taskflow.repository.Identifiable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 /**
  * Common fields shared by every task type (study, practice, project).
  * This class only holds data - the business rules live in the service and validation packages.
- * It is sealed so only our three task types below can extend it, nothing else.
  */
-public abstract sealed class BaseTask implements Identifiable<Long>
-        permits StudyTask, PracticeTask, ProjectTask {
+public abstract class BaseTask implements Identifiable<Long> {
 
     private final Long id;
     private String title;
@@ -27,17 +24,28 @@ public abstract sealed class BaseTask implements Identifiable<Long>
     private final LocalDateTime createdAt;
 
     protected BaseTask(Long id, String title, Skill skill, Priority priority) {
-        this.id = Objects.requireNonNull(id, "id must not be null");
-        this.title = Objects.requireNonNull(title, "title must not be null");
-        this.skill = Objects.requireNonNull(skill, "skill must not be null");
-        this.priority = Objects.requireNonNull(priority, "priority must not be null");
+        if (id == null) {
+            throw new NullPointerException("id must not be null");
+        }
+        if (title == null) {
+            throw new NullPointerException("title must not be null");
+        }
+        if (skill == null) {
+            throw new NullPointerException("skill must not be null");
+        }
+        if (priority == null) {
+            throw new NullPointerException("priority must not be null");
+        }
+        this.id = id;
+        this.title = title;
+        this.skill = skill;
+        this.priority = priority;
         this.description = "";
         this.status = Status.TODO;
         this.tags = new HashSet<>();
         this.createdAt = LocalDateTime.now();
     }
 
-    // Every subclass says what type of task it is.
     public abstract TaskType getType();
 
     @Override
@@ -50,7 +58,10 @@ public abstract sealed class BaseTask implements Identifiable<Long>
     }
 
     public void setTitle(String title) {
-        this.title = Objects.requireNonNull(title, "title must not be null");
+        if (title == null) {
+            throw new NullPointerException("title must not be null");
+        }
+        this.title = title;
     }
 
     public String getDescription() {
@@ -70,7 +81,10 @@ public abstract sealed class BaseTask implements Identifiable<Long>
     }
 
     public void setPriority(Priority priority) {
-        this.priority = Objects.requireNonNull(priority, "priority must not be null");
+        if (priority == null) {
+            throw new NullPointerException("priority must not be null");
+        }
+        this.priority = priority;
     }
 
     // Returns null if the task has no deadline set.
@@ -87,17 +101,21 @@ public abstract sealed class BaseTask implements Identifiable<Long>
     }
 
     public void setStatus(Status status) {
-        this.status = Objects.requireNonNull(status, "status must not be null");
+        if (status == null) {
+            throw new NullPointerException("status must not be null");
+        }
+        this.status = status;
     }
 
-    // Returns a copy of the tags so the caller can't change our internal set.
     public Set<Tag> getTags() {
         return Set.copyOf(tags);
     }
 
-    // Replaces the tags with a copy of the given set.
     public void setTags(Set<Tag> tags) {
-        this.tags = new HashSet<>(Objects.requireNonNull(tags, "tags must not be null"));
+        if (tags == null) {
+            throw new NullPointerException("tags must not be null");
+        }
+        this.tags = new HashSet<>(tags);
     }
 
     public LocalDateTime getCreatedAt() {

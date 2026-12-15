@@ -35,7 +35,6 @@ public class ChecklistItemEntity {
     @Column(name = "sort_order", nullable = false)
     private int sortOrder;
 
-    // Required by JPA.
     protected ChecklistItemEntity() {
     }
 

@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -45,7 +44,6 @@ public final class TaskSpecification {
         this.storyPoints = builder.storyPoints;
     }
 
-    // Starts building a task with the three required fields.
     public static Builder builder(TaskType type, String title, Skill skill) {
         return new Builder(type, title, skill);
     }
@@ -112,9 +110,9 @@ public final class TaskSpecification {
         private int storyPoints;
 
         private Builder(TaskType type, String title, Skill skill) {
-            this.type = Objects.requireNonNull(type, "type must not be null");
-            this.title = Objects.requireNonNull(title, "title must not be null");
-            this.skill = Objects.requireNonNull(skill, "skill must not be null");
+            this.type = type;
+            this.title = title;
+            this.skill = skill;
         }
 
         public Builder description(String description) {
@@ -123,7 +121,7 @@ public final class TaskSpecification {
         }
 
         public Builder priority(Priority priority) {
-            this.priority = Objects.requireNonNull(priority, "priority must not be null");
+            this.priority = priority;
             return this;
         }
 
@@ -133,7 +131,7 @@ public final class TaskSpecification {
         }
 
         public Builder tag(String tag) {
-            this.tags.add(Objects.requireNonNull(tag, "tag must not be null"));
+            this.tags.add(tag);
             return this;
         }
 
@@ -144,25 +142,25 @@ public final class TaskSpecification {
             return this;
         }
 
-        // Only for STUDY tasks.
+        // Read by TaskFactory only when building a STUDY task; ignored for other types.
         public Builder chapters(int totalChapters) {
             this.totalChapters = totalChapters;
             return this;
         }
 
-        // Only for STUDY tasks.
+        // Read by TaskFactory only when building a STUDY task; ignored for other types.
         public Builder source(String source) {
             this.source = source;
             return this;
         }
 
-        // Only for PRACTICE tasks.
+        // Read by TaskFactory only when building a PRACTICE task; ignored for other types.
         public Builder checklistItem(String text) {
-            this.checklist.add(Objects.requireNonNull(text, "text must not be null"));
+            this.checklist.add(text);
             return this;
         }
 
-        // Only for PROJECT tasks.
+        // Read by TaskFactory only when building a PROJECT task; ignored for other types.
         public Builder storyPoints(int storyPoints) {
             this.storyPoints = storyPoints;
             return this;

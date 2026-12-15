@@ -15,7 +15,6 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 
 /**
@@ -28,8 +27,8 @@ public class TaskStatistics {
     private final DeadlineService deadlineService;
 
     public TaskStatistics(TaskProgressService progressService, DeadlineService deadlineService) {
-        this.progressService = Objects.requireNonNull(progressService, "progressService must not be null");
-        this.deadlineService = Objects.requireNonNull(deadlineService, "deadlineService must not be null");
+        this.progressService = progressService;
+        this.deadlineService = deadlineService;
     }
 
     // How many tasks are in each status. Statuses with zero tasks are left out of the map.
@@ -112,8 +111,13 @@ public class TaskStatistics {
         }
 
         List<Map.Entry<Tag, Long>> entries = new ArrayList<>(countByTag.entrySet());
-        entries.sort(Comparator.<Map.Entry<Tag, Long>>comparingLong(Map.Entry::getValue).reversed()
-                .thenComparing(entry -> entry.getKey().name()));
+        entries.sort((a, b) -> {
+            int byCount = Long.compare(b.getValue(), a.getValue());
+            if (byCount != 0) {
+                return byCount;
+            }
+            return a.getKey().name().compareTo(b.getKey().name());
+        });
 
         List<Tag> result = new ArrayList<>();
         for (int i = 0; i < entries.size() && i < limit; i++) {

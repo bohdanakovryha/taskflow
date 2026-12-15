@@ -14,6 +14,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Business logic for skills. Dependencies come through the constructor (dependency injection).
@@ -56,11 +57,12 @@ public class SkillService {
     @Transactional
     public SkillResponse update(Long id, SkillRequest request) {
         SkillEntity skill = findSkill(id);
-        skillRepository.findByNameIgnoreCase(request.name())
-                .filter(other -> !other.getId().equals(id))
-                .ifPresent(other -> {
-                    throw new ConflictException("Skill '" + request.name() + "' already exists");
-                });
+
+        Optional<SkillEntity> other = skillRepository.findByNameIgnoreCase(request.name());
+        if (other.isPresent() && !other.get().getId().equals(id)) {
+            throw new ConflictException("Skill '" + request.name() + "' already exists");
+        }
+
         mapper.updateEntity(skill, request);
         return mapper.toResponse(skill);
     }

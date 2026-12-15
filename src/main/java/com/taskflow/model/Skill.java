@@ -2,8 +2,6 @@ package com.taskflow.model;
 
 import com.taskflow.repository.Identifiable;
 
-import java.util.Objects;
-
 /**
  * A skill groups related tasks together, e.g. "Java Core" or "Spring Boot".
  */
@@ -14,8 +12,14 @@ public class Skill implements Identifiable<Long> {
     private String description;
 
     public Skill(Long id, String name, String description) {
-        this.id = Objects.requireNonNull(id, "id must not be null");
-        this.name = Objects.requireNonNull(name, "name must not be null");
+        if (id == null) {
+            throw new NullPointerException("id must not be null");
+        }
+        if (name == null) {
+            throw new NullPointerException("name must not be null");
+        }
+        this.id = id;
+        this.name = name;
         this.description = description;
     }
 
@@ -33,7 +37,10 @@ public class Skill implements Identifiable<Long> {
     }
 
     public void setName(String name) {
-        this.name = Objects.requireNonNull(name, "name must not be null");
+        if (name == null) {
+            throw new NullPointerException("name must not be null");
+        }
+        this.name = name;
     }
 
     public String getDescription() {

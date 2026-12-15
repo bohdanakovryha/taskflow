@@ -21,7 +21,6 @@ public class TagEntity {
     @Column(nullable = false, unique = true, length = 50)
     private String name;
 
-    // Required by JPA.
     protected TagEntity() {
     }
 

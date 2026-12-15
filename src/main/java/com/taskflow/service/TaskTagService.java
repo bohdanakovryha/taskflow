@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import java.util.HashSet;
 import java.util.Locale;
-import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -34,7 +33,6 @@ public class TaskTagService {
 
     // Returns true if the tag was added, false if the task already had it.
     public boolean addTag(BaseTask task, String name) {
-        Objects.requireNonNull(task, "task must not be null");
         Set<Tag> tags = new HashSet<>(task.getTags());
         boolean added = tags.add(createTag(name));
         task.setTags(tags);
@@ -43,7 +41,6 @@ public class TaskTagService {
 
     // Returns true if the tag was present and got removed.
     public boolean removeTag(BaseTask task, String name) {
-        Objects.requireNonNull(task, "task must not be null");
         Set<Tag> tags = new HashSet<>(task.getTags());
         boolean removed = tags.remove(createTag(name));
         task.setTags(tags);
@@ -51,7 +48,6 @@ public class TaskTagService {
     }
 
     public boolean hasTag(BaseTask task, String name) {
-        Objects.requireNonNull(task, "task must not be null");
         return task.getTags().contains(createTag(name));
     }
 }

@@ -12,7 +12,6 @@ import com.taskflow.validation.TaskValidator;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.function.LongSupplier;
 
@@ -27,14 +26,13 @@ public class TaskFactory {
     private final TaskValidator validator;
 
     public TaskFactory(LongSupplier idSupplier, TaskTagService tagService, TaskValidator validator) {
-        this.idSupplier = Objects.requireNonNull(idSupplier, "idSupplier must not be null");
-        this.tagService = Objects.requireNonNull(tagService, "tagService must not be null");
-        this.validator = Objects.requireNonNull(validator, "validator must not be null");
+        this.idSupplier = idSupplier;
+        this.tagService = tagService;
+        this.validator = validator;
     }
 
     // Creates and validates a new task. Throws TaskValidationException if the result breaks a business rule.
     public BaseTask create(TaskSpecification specification) {
-        Objects.requireNonNull(specification, "specification must not be null");
         long id = idSupplier.getAsLong();
 
         BaseTask task = switch (specification.getType()) {

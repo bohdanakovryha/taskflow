@@ -8,8 +8,6 @@ import com.taskflow.model.ProjectTask;
 import com.taskflow.model.Skill;
 import com.taskflow.model.StudyTask;
 
-import java.util.Objects;
-
 /**
  * Checks the business rules for skills and tasks before we save them.
  */
@@ -20,7 +18,6 @@ public class TaskValidator {
 
     // Checks the common fields plus the fields specific to the task type. Throws TaskValidationException if a rule is broken.
     public void validate(BaseTask task) {
-        Objects.requireNonNull(task, "task must not be null");
         validateTitle(task.getTitle());
         validateSkill(task.getSkill());
 
@@ -30,6 +27,7 @@ public class TaskValidator {
             case ProjectTask ignored -> {
                 // No extra rules: a project task's own field (story points) is only required to be positive, which TaskSpecification.Builder already checks.
             }
+            default -> throw new IllegalStateException("Unknown task type: " + task.getClass());
         }
     }
 

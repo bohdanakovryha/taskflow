@@ -30,7 +30,6 @@ public class SkillEntity {
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
-    // Required by JPA.
     protected SkillEntity() {
     }
 
@@ -68,7 +67,6 @@ public class SkillEntity {
         return createdAt;
     }
 
-    // Entities are equal when they are the same database row. A new entity without id is equal only to itself.
     @Override
     public boolean equals(Object o) {
         if (this == o) {
@@ -80,7 +78,6 @@ public class SkillEntity {
         return id != null && id.equals(other.id);
     }
 
-    // Constant per class, so the hash does not change when the id is assigned on save.
     @Override
     public int hashCode() {
         return getClass().hashCode();

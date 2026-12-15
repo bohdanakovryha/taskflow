@@ -1,24 +1,24 @@
 # Data structures and algorithms in TaskFlow
 
-Short overview of the data structures and algorithms used in the project, and where to find them.
+Short list of the data structures used in the project and where to find them.
 
 ## Data structures
 
-- `LinkedHashMap` in `InMemoryRepository` — stores tasks by id and keeps the order they were added in.
-- `EnumMap` in `KanbanBoard` — one column per status.
-- `ArrayList` for each column in `KanbanBoard` — holds tasks in the order they were added.
-- `HashSet` for a task's tags — keeps the tags unique.
-- `HashMap<Tag, Set<Long>>` in `TagIndex` — looks up task ids by tag without scanning every task.
-- `PriorityQueue` in `NextTaskPlanner` — always keeps the most urgent task on top.
-- `ArrayDeque` in `CommandHistory` — the undo and redo stacks.
+- `LinkedHashMap` in `InMemoryRepository` — stores tasks by id, keeps insertion order
+- `EnumMap` in `KanbanBoard` — one column per status
+- `ArrayList` in each `KanbanBoard` column — tasks in the order they were added
+- `HashSet` for a task's tags — no duplicate tags
+- `HashMap<Tag, Set<Long>>` in `TagIndex` — find tasks by tag fast, without checking every task
+- `PriorityQueue` in `NextTaskPlanner` — the most urgent task is always on top
+- `ArrayDeque` in `CommandHistory` — the undo and redo stacks
 
 ## Algorithms
 
-- **Task reports** (`TaskStatistics`) — loops over the tasks once and builds up counts, sums and averages with plain `Map`/`EnumMap` lookups (e.g. task counts per status or average progress per skill).
-- **Task ordering** (`TaskComparators` + `strategy` package) — ready-made `Comparator`s combined with `thenComparing` into full ordering rules, picked at runtime by `NextTaskPlanner` (Strategy pattern, see [design.md](design.md)).
+- `TaskStatistics` — one loop over all tasks, builds counts/sums/averages with `Map`/`EnumMap`
+  (e.g. tasks per status, average progress per skill)
+- `TaskComparators` + `strategy` package — `Comparator`s combined with `thenComparing`;
+  `NextTaskPlanner` picks one at runtime
 
-Hand-written sorting, searching and topological-sort algorithms (merge sort, binary search with
-lower/upper bound range search, Kahn's algorithm on a task dependency graph) used to live here too,
-but were never actually called by this application — only exercised by their own tests. They were
-moved to a separate, dependency-free practice project: [task-algorithms](../../task-algorithms),
-which has its own `README.md` explaining each one and why it was chosen.
+Sorting, searching and topological sort (merge sort, binary search, Kahn's algorithm) used to live
+here too, but nothing in the app actually called them. They were moved to a separate project,
+[task-algorithms](../../task-algorithms) — see its own `README.md`.

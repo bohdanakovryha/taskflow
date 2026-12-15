@@ -11,10 +11,9 @@ import com.taskflow.validation.TaskValidator;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 
 /**
- * Basic CRUD for tasks, kept in memory. Used by the console demo (TaskFlowApp) to show
+ * Basic CRUD for tasks, kept in memory. Used by the console demo (TaskFlowApplication) to show
  * collections, generics and the Repository abstraction without a database.
  * The real, database-backed task logic for the REST API is TaskService.
  */
@@ -24,8 +23,8 @@ public class InMemoryTaskService {
     private final TaskValidator validator;
 
     public InMemoryTaskService(Repository<BaseTask, Long> repository, TaskValidator validator) {
-        this.repository = Objects.requireNonNull(repository, "repository must not be null");
-        this.validator = Objects.requireNonNull(validator, "validator must not be null");
+        this.repository = repository;
+        this.validator = validator;
     }
 
     // Validates the task and saves it. Throws DuplicateTaskException if a task with this id already exists.
@@ -64,8 +63,6 @@ public class InMemoryTaskService {
     // Returns only the tasks of the given subclass, already cast to that type.
     // Example: findByType(StudyTask.class) returns List<StudyTask>.
     public <T extends BaseTask> List<T> findByType(Class<T> type) {
-        Objects.requireNonNull(type, "type must not be null");
-
         List<T> result = new ArrayList<>();
         for (BaseTask task : repository.findAll()) {
             if (type.isInstance(task)) {

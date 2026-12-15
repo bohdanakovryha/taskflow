@@ -1,62 +1,63 @@
 # TaskFlow
 
-TaskFlow is a task tracker that groups learning tasks by skills (Java Core, Spring Boot, Databases, ...)
-and shows the progress of every skill. It is a learning project: one Maven module with a Spring Boot
-REST API backed by PostgreSQL, plus a small plain-Java console demo of the same domain rules.
+TaskFlow is a task tracker. Tasks are grouped by skills (Java Core, Spring Boot, Databases...)
+and you can see the progress for each skill.
+
+It's a learning project: a Spring Boot REST API with a PostgreSQL database. There's also a small
+console demo that runs first and shows the same logic in plain Java, without Spring.
 
 ## Features
 
-- Three task types with their own progress logic: study (chapters), practice (checklist), project (story points)
-- Workflow `TODO → IN_PROGRESS → IN_REVIEW → DONE` with validated transitions
-- Kanban board, "what to do next" planner with switchable strategies, undo / redo
-- Statistics: progress per skill, overdue tasks, remaining hours, top tags
-- REST API: CRUD for skills and tasks, status changes, checklists, reports
-- Validation and a single error format (RFC 9457 Problem Details)
-- PostgreSQL schema managed by Flyway migrations
+- Three task types: study (chapters), practice (checklist), project (story points)
+- Status workflow: `TODO → IN_PROGRESS → IN_REVIEW → DONE`
+- Kanban board and a planner that picks the next task to do
+- Undo / redo for moving tasks on the board
+- Stats: progress per skill, overdue tasks, remaining hours, top tags
+- REST API: CRUD for skills and tasks, change status, checklists, reports
+- Validation and one error format for all errors
+- Database schema managed by Flyway
 
-## Architecture
-
-One module, packages grouped by layer:
+## Project structure
 
 ```
-model       plain Java domain classes (Task, Skill, Tag, ...), used by the console demo
-entity      JPA entities for the REST API (TaskEntity, SkillEntity, ...)
-service     business logic: workflow, tags, deadlines, progress, reports (service/progress)
-repository  Repository<T, ID> + in-memory repo for the demo; Spring Data repos for the API
+model       plain Java classes (Task, Skill, Tag, ...)
+entity      JPA entities for the database
+service     business logic: workflow, tags, deadlines, progress, reports
+repository  Repository interface + in-memory repo (demo) and Spring Data repos (API)
 controller  REST endpoints
-dto         request / response records for the REST API
-mapper      entity <-> dto conversion
-validation  TaskValidator (business rules)
-board       Kanban board, "next task" planner
-command     undo / redo of board moves
-factory     TaskFactory, TaskSpecification builder
-strategy    pluggable "what to do next" ordering rules + the Comparators they are built from
-util        IdGenerator (shared id sequence)
-exception   error types + the REST error handler
+dto         request / response objects for the API
+mapper      converts entity <-> dto
+validation  checks the business rules
+board       Kanban board and the "next task" planner
+command     undo / redo
+factory     builds tasks
+strategy    different ways to pick "what's next"
+util        shared id generator
+exception   custom exceptions + error handler
 ```
-
-`TaskStatusService` and `TaskTagService` are plain classes with no Spring dependency, but are also
-annotated `@Service` so the REST layer can inject them as beans. The REST API's `TaskService`
-(database-backed) and the demo's `InMemoryTaskService` (in-memory) do the same kind of job for two
-different storages, which is why they have different names.
 
 ## Tech stack
 
-Java 21 · Maven · Spring Boot 3.5 (Web, Data JPA, Validation) · Hibernate · PostgreSQL 16 · Flyway ·
-H2 (tests) · JUnit 5 · Mockito · JaCoCo · Docker Compose
+Java 21 · Maven · Spring Boot · Hibernate · PostgreSQL · Flyway · H2 (tests) · JUnit 5 ·
+Mockito · JaCoCo · Docker Compose
 
 ## How to run
 
+Easiest way, everything in Docker:
+
 ```bash
-docker compose up -d                 # PostgreSQL on localhost:5432
-mvn clean install                    # build and run all tests
-mvn spring-boot:run -Dspring-boot.run.profiles=dev
+docker compose up --build
 ```
 
-Or in IntelliJ IDEA: run `TaskFlowApplication` with the active profile `dev`.
-The `dev` profile loads demo data (`db/seed/R__seed_data.sql`).
+The app is on `http://localhost:8080`.
 
-Console demo of the plain-Java domain model: run `com.taskflow.TaskFlowApp`.
+To run it from IntelliJ IDEA instead (only the database runs in Docker):
+
+```bash
+docker compose up -d postgres
+```
+
+Then run `TaskFlowApplication` with the `dev` profile active. This also loads some demo data.
 
 ## REST API
 
@@ -82,31 +83,28 @@ Console demo of the plain-Java domain model: run `com.taskflow.TaskFlowApp`.
 
 Errors: 400 validation, 404 not found, 409 conflict (duplicate, forbidden status change, constraint violation).
 
-## Tests and coverage
+## Tests
 
 ```bash
 mvn clean verify
 ```
 
-Unit tests for the plain-Java model and services, Mockito tests for the REST services, `@WebMvcTest` for
-controllers, `@DataJpaTest` for repositories and a `@SpringBootTest` integration test for the transaction.
-JaCoCo fails the build below 70% line coverage; report: `target/site/jacoco/index.html`.
+Unit tests for the plain-Java model and services, Mockito tests for the REST services,
+`@WebMvcTest` for controllers, `@DataJpaTest` for repositories, and a `@SpringBootTest`
+integration test for the transaction. JaCoCo checks at least 70% line coverage. Report:
+`target/site/jacoco/index.html`.
 
-## Design patterns
+## Design patterns used
 
-- **Builder** — `TaskSpecification.Builder`: readable creation of tasks with many optional fields
-- **Factory** — `TaskFactory`: creates the right `BaseTask` subclass for a `TaskType`
-- **Strategy** — `PrioritizationStrategy`: interchangeable ordering rules for `NextTaskPlanner`
-- **Singleton** — `IdGenerator`: one shared id sequence for the whole application
-- **Command** — `MoveTaskCommand` and `CommandHistory`: undo / redo of board moves
+- **Builder** — `TaskSpecification.Builder`: build a task step by step
+- **Factory** — `TaskFactory`: creates the right task type
+- **Strategy** — `PrioritizationStrategy`: swappable "what's next" rules
+- **Singleton** — `IdGenerator`: one shared id counter
+- **Command** — `MoveTaskCommand`, `CommandHistory`: undo / redo
 
-## Documentation
+## More docs
 
 - [Data structures and algorithms](docs/data-structures.md)
-- [SOLID and design patterns](docs/design.md)
-- [Evidence for the learning goals](docs/evidence.md)
 
-Sorting, searching and the task dependency graph (merge sort, binary search, Kahn's topological sort)
-used to live here, but were never actually called by the web application — only exercised by their own
-tests. They were moved to a separate practice project, [task-algorithms](../task-algorithms), which has
-no dependency on this one.
+Sorting, searching and the task dependency graph used to live here, but they were moved to a
+separate project, [task-algorithms](../task-algorithms).

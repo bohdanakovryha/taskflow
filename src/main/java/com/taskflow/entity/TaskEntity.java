@@ -105,7 +105,6 @@ public class TaskEntity {
     @Version
     private Long version;
 
-    // Required by JPA.
     protected TaskEntity() {
     }
 
@@ -128,7 +127,6 @@ public class TaskEntity {
 
     // ---------- relationship helpers: keep both sides of a relationship in sync ----------
 
-    // Adds a new item to the end of the checklist and links it to this task.
     public ChecklistItemEntity addChecklistItem(String content) {
         int highestOrder = -1;
         for (ChecklistItemEntity existing : checklist) {
@@ -141,12 +139,10 @@ public class TaskEntity {
         return item;
     }
 
-    // Removes the item; thanks to orphanRemoval it is also deleted from the database.
     public void removeChecklistItem(ChecklistItemEntity item) {
         checklist.remove(item);
     }
 
-    // Replaces all tags of the task.
     public void setTags(Set<TagEntity> newTags) {
         tags.clear();
         tags.addAll(newTags);
